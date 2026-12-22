@@ -1,0 +1,35 @@
+name: MIRZA app checks
+
+on:
+  push:
+    branches:
+      - build/mirza-ios-app
+    paths:
+      - "ios-app/**"
+      - ".github/workflows/mirza-ios-checks.yml"
+  pull_request:
+    paths:
+      - "ios-app/**"
+      - ".github/workflows/mirza-ios-checks.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ios-app/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript check
+        run: npx tsc --noEmit
+      - name: Expo project diagnostics
+        run: npx expo-doctor

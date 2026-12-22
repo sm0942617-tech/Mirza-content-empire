@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, View, Pressable, TextInput } from "react-native";
 
 type Tab = "HOME" | "FITNESS" | "FINANCE" | "WORK" | "JARVIS";
@@ -19,6 +20,9 @@ export default function App() {
   const [done,setDone]=useState<string[]>([]);
   const [jarvis,setJarvis]=useState("");
   const [messages,setMessages]=useState<string[]>(["Good evening. Your MIRZA system is ready. What would you like to work on?"]);
+  const [hydrated,setHydrated]=useState(false);
+  useEffect(()=>{let active=true;(async()=>{try{const raw=await AsyncStorage.getItem("@mirza/app-state");if(raw&&active){const data=JSON.parse(raw);if(typeof data.weight==="string")setWeight(data.weight);if(typeof data.protein==="string")setProtein(data.protein);if(typeof data.saved==="string")setSaved(data.saved);if(typeof data.target==="string")setTarget(data.target);if(Array.isArray(data.done))setDone(data.done.filter((x:unknown)=>typeof x==="string"));if(Array.isArray(data.messages))setMessages(data.messages.filter((x:unknown)=>typeof x==="string"));}}catch{}finally{if(active)setHydrated(true);}})();return()=>{active=false;};},[]);
+  useEffect(()=>{if(!hydrated)return;AsyncStorage.setItem("@mirza/app-state",JSON.stringify({weight,protein,saved,target,done,messages})).catch(()=>{});},[hydrated,weight,protein,saved,target,done,messages]);
   const savingProgress=useMemo(()=>Math.min(100,Math.round((Math.max(0,Number(saved)||0)/Math.max(1,Number(target)||1))*100)),[saved,target]);
   const toggle=(x:string)=>setDone(old=>old.includes(x)?old.filter(v=>v!==x):[...old,x]);
   const tabs:Tab[]=["HOME","FITNESS","FINANCE","WORK","JARVIS"];

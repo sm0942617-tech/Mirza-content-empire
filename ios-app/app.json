@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "MIRZA",
+    "slug": "mirza",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mirza.life"
+    },
+    "android": {
+      "package": "com.mirza.life"
+    },
+    "splash": {
+      "backgroundColor": "#07111E"
+    },
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

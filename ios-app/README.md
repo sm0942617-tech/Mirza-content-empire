@@ -24,3 +24,6 @@ This is the first Expo / React Native iOS MVP scaffold. It includes a native-fee
 The Finance screen deliberately does not collect bank credentials. Live UK account linking requires selecting and onboarding with an authorised Open Banking provider (for example, an appropriate regulated provider such as TrueLayer or Yapily), completing provider security and consent flows, and implementing a secure backend for tokens, refresh, revocation, data minimisation and deletion. No real bank data is accessed by this MVP.
 
 Before public release, add authentication, encrypted server-side storage, privacy and retention controls, consent management, security testing, accessibility, App Store assets and review documentation. Do not describe the prototype as a live banking or financial-advice service.
+## UK Open Banking rollout
+
+The Finance screen now shows the requested institution priority: Barclays, Monzo and Revolut first; HSBC, Lloyds and Halifax next; Starling, NatWest and Santander in the expansion wave; then other UK banks where supported. All are labelled planned. This is not live bank coverage. See [OPEN_BANKING_ROLLOUT.md](./OPEN_BANKING_ROLLOUT.md) for the provider due-diligence, secure backend, consent, privacy and release plan.

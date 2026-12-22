@@ -43,3 +43,13 @@ The order below is the product rollout priority requested for MIRZA. It is a pla
 ## Current implementation
 
 The Finance screen now displays the requested bank rollout priority. Every institution is labelled **PLANNED**. There is no provider selected, backend, consent flow or live bank data yet.
+
+## Initial provider shortlist (research notes)
+
+Two providers merit a formal technical/commercial evaluation; neither is selected yet.
+
+- **Yapily / Yapily Connect:** its documentation describes UK and European institution coverage, account/transaction data access, and both hosted and direct API integration paths. Yapily Connect states that its FCA-regulated subsidiary can provide AIS/PIS permissions for customers who qualify to use that model. Its public materials name several of MIRZA's target banks, but public marketing coverage is not proof that every requested retail product, account type or endpoint is supported. Confirm each institution and data capability in the provider's live coverage catalogue and contract. [Yapily getting started](https://docs.yapily.com/getting-started/overview) · [Yapily Connect](https://www.yapily.com/product/yapilyconnect)
+
+- **TrueLayer:** its Data API v3 documentation describes UK account connections, account and transaction scopes, and a bank-authorised consent journey. Its supported-provider catalogue is available through its Console and can be filtered by country and product; therefore, exact bank-by-bank coverage must be checked in an account-specific catalogue rather than assumed from a general marketing statement. TrueLayer also documents mobile SDKs / app-to-app authorisation considerations. [Data API v3 connection guide](https://docs.truelayer.com/docs/enable-your-users-to-connect-their-bank-account) · [Supported providers](https://docs.truelayer.com/docs/supported-providers-table)
+
+**Provisional direction:** start technical due diligence with Yapily Connect and TrueLayer in parallel. Score them against the nine named banks, retail-account AIS coverage, transaction history depth, consent renewal/revocation, native iOS redirect/app hand-off, sandbox reliability, pricing, data processing terms and production onboarding. Choose only after a written coverage matrix confirms the first-wave banks (Barclays, Monzo, Revolut) and the remaining requested banks. Do not hard-code provider bank lists in production; consume the provider's current institution catalogue where supported.

@@ -27,3 +27,21 @@ Before public release, add authentication, encrypted server-side storage, privac
 ## UK Open Banking rollout
 
 The Finance screen now shows the requested institution priority: Barclays, Monzo and Revolut first; HSBC, Lloyds and Halifax next; Starling, NatWest and Santander in the expansion wave; then other UK banks where supported. All are labelled planned. This is not live bank coverage. See [OPEN_BANKING_ROLLOUT.md](./OPEN_BANKING_ROLLOUT.md) for the provider due-diligence, secure backend, consent, privacy and release plan.
+
+
+## Build and install
+
+### Fastest iPhone preview (Expo Go)
+1. Install **Expo Go** from the iPhone App Store.
+2. On a computer, install Node.js LTS, open this folder, and run `npm install`.
+3. Run `npx expo start` and scan the QR code with the iPhone camera / Expo Go.
+
+This runs the native React Native app in Expo Go; it is a preview, not a standalone App Store build.
+
+### Standalone iOS preview
+1. Create or sign in to an Expo account.
+2. From this folder run `npx eas-cli login`, then `npx eas-cli build:configure` if prompted.
+3. Run `npx eas-cli build --platform ios --profile preview`.
+4. Follow EAS instructions for Apple signing and device installation. An iOS device build may require Apple Developer credentials and device registration depending on the selected distribution method.
+
+App state (fitness targets, savings figures, completed checklist items and local JARVIS demo messages) is stored on-device using AsyncStorage. This is local prototype storage, not cloud sync or encrypted financial-data storage.
